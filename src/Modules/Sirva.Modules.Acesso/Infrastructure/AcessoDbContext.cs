@@ -9,6 +9,8 @@ public class AcessoDbContext(DbContextOptions<AcessoDbContext> options) : DbCont
 
     public DbSet<Unidade> Unidades => Set<Unidade>();
     public DbSet<Usuario> Usuarios => Set<Usuario>();
+    public DbSet<Aparelho> Aparelhos => Set<Aparelho>();
+    public DbSet<ConviteAparelho> ConvitesAparelho => Set<ConviteAparelho>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

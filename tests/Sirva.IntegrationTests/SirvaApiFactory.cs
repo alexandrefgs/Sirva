@@ -25,6 +25,8 @@ public class SirvaApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
     public Task LimparAsync() => NoBancoAsync(async contexto =>
     {
+        await contexto.ConvitesAparelho.ExecuteDeleteAsync();
+        await contexto.Aparelhos.ExecuteDeleteAsync();
         await contexto.Usuarios.ExecuteDeleteAsync();
         await contexto.Unidades.ExecuteDeleteAsync();
     });

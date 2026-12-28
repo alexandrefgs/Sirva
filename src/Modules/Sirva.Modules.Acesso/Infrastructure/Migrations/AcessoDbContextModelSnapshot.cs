@@ -23,6 +23,75 @@ namespace Sirva.Modules.Acesso.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Sirva.Modules.Acesso.Domain.Aparelho", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTimeOffset>("RegistradoEm")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<Guid>("UnidadeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UnidadeId");
+
+                    b.ToTable("Aparelhos", "acesso");
+                });
+
+            modelBuilder.Entity("Sirva.Modules.Acesso.Domain.ConviteAparelho", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CodigoHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTimeOffset>("ExpiraEm")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("NomeAparelho")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("UnidadeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("UsadoEm")
+                        .IsConcurrencyToken()
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CodigoHash")
+                        .IsUnique();
+
+                    b.HasIndex("UnidadeId");
+
+                    b.ToTable("ConvitesAparelho", "acesso");
+                });
+
             modelBuilder.Entity("Sirva.Modules.Acesso.Domain.Unidade", b =>
                 {
                     b.Property<Guid>("Id")
@@ -87,6 +156,24 @@ namespace Sirva.Modules.Acesso.Infrastructure.Migrations
                         .HasFilter("[Login] IS NOT NULL");
 
                     b.ToTable("Usuarios", "acesso");
+                });
+
+            modelBuilder.Entity("Sirva.Modules.Acesso.Domain.Aparelho", b =>
+                {
+                    b.HasOne("Sirva.Modules.Acesso.Domain.Unidade", null)
+                        .WithMany()
+                        .HasForeignKey("UnidadeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Sirva.Modules.Acesso.Domain.ConviteAparelho", b =>
+                {
+                    b.HasOne("Sirva.Modules.Acesso.Domain.Unidade", null)
+                        .WithMany()
+                        .HasForeignKey("UnidadeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Sirva.Modules.Acesso.Domain.Usuario", b =>

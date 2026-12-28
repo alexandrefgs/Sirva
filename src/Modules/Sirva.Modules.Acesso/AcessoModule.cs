@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Sirva.Modules.Acesso.Application;
+using Sirva.Modules.Acesso.Endpoints;
 using Sirva.Modules.Acesso.Infrastructure;
 
 namespace Sirva.Modules.Acesso;
@@ -28,6 +29,8 @@ public static class AcessoModule
         services.AddSingleton(tokens);
         services.AddSingleton<SenhaHasher>();
         services.AddScoped<LoginService>();
+        services.AddScoped<UsuarioService>();
+        services.AddScoped<AparelhoService>();
         services.AddScoped<ConfiguracaoInicialService>();
 
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -35,6 +38,7 @@ public static class AcessoModule
             {
                 options.MapInboundClaims = false;
                 options.TokenValidationParameters = tokens.ParametrosDeValidacao;
+                options.Events = new JwtBearerEvents { OnTokenValidated = ValidacaoDeSessao.ValidarAsync };
             });
 
         services.AddAuthorizationBuilder()

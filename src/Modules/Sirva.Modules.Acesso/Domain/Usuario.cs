@@ -71,6 +71,19 @@ public class Usuario : Entity
             throw new DomainException("O PIN é obrigatório.");
 
         PinHash = pinHash;
+        LimparTentativas();
+    }
+
+    public void DefinirSenha(string senhaHash)
+    {
+        if (SenhaHash is null)
+            throw new DomainException("Este usuário não entra com senha.");
+
+        if (string.IsNullOrWhiteSpace(senhaHash))
+            throw new DomainException("A senha é obrigatória.");
+
+        SenhaHash = senhaHash;
+        LimparTentativas();
     }
 
     public bool EstaBloqueado(DateTimeOffset agora) => BloqueadoAte > agora;
@@ -86,13 +99,15 @@ public class Usuario : Entity
         BloqueadoAte = agora.Add(TempoBloqueio);
     }
 
-    public void RegistrarLogin()
-    {
-        TentativasFalhas = 0;
-        BloqueadoAte = null;
-    }
+    public void RegistrarLogin() => LimparTentativas();
 
     public void Desativar() => Ativo = false;
 
     public void Ativar() => Ativo = true;
+
+    private void LimparTentativas()
+    {
+        TentativasFalhas = 0;
+        BloqueadoAte = null;
+    }
 }

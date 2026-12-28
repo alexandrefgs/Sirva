@@ -12,6 +12,7 @@ public class TokenService
 {
     public const string Emissor = "sirva";
     public const string ClaimUnidade = "unidade_id";
+    public const string ClaimAparelho = "aparelho_id";
     public static readonly TimeSpan Duracao = TimeSpan.FromHours(12);
 
     private readonly SymmetricSecurityKey _chave;
@@ -35,8 +36,19 @@ public class TokenService
         RoleClaimType = "role"
     };
 
-    public TokenGerado Gerar(Usuario usuario)
+    public TokenGerado Gerar(Usuario usuario, Guid? aparelhoId = null)
     {
+        List<Claim> claims =
+        [
+            new("sub", usuario.Id.ToString()),
+            new("name", usuario.Nome),
+            new("role", usuario.Perfil.ToString()),
+            new(ClaimUnidade, usuario.UnidadeId.ToString())
+        ];
+
+        if (aparelhoId is not null)
+            claims.Add(new Claim(ClaimAparelho, aparelhoId.Value.ToString()));
+
         var agora = _relogio.GetUtcNow();
         var expiraEm = agora.Add(Duracao);
 
@@ -47,13 +59,7 @@ public class TokenService
             IssuedAt = agora.UtcDateTime,
             NotBefore = agora.UtcDateTime,
             Expires = expiraEm.UtcDateTime,
-            Subject = new ClaimsIdentity(
-            [
-                new Claim("sub", usuario.Id.ToString()),
-                new Claim("name", usuario.Nome),
-                new Claim("role", usuario.Perfil.ToString()),
-                new Claim(ClaimUnidade, usuario.UnidadeId.ToString())
-            ]),
+            Subject = new ClaimsIdentity(claims),
             SigningCredentials = new SigningCredentials(_chave, SecurityAlgorithms.HmacSha256)
         });
 

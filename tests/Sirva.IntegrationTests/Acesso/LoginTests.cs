@@ -5,6 +5,7 @@ using Sirva.Modules.Acesso.Endpoints;
 
 namespace Sirva.IntegrationTests.Acesso;
 
+[Collection("Api")]
 public class LoginTests(SirvaApiFactory factory) : IClassFixture<SirvaApiFactory>, IAsyncLifetime
 {
     private const string Senha = "senha-segura";
