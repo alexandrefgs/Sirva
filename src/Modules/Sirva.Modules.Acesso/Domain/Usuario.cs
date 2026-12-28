@@ -4,6 +4,9 @@ namespace Sirva.Modules.Acesso.Domain;
 
 public class Usuario : Entity
 {
+    public const int MaximoTentativas = 5;
+    public static readonly TimeSpan TempoBloqueio = TimeSpan.FromMinutes(5);
+
     public Guid UnidadeId { get; private set; }
     public string Nome { get; private set; } = string.Empty;
     public Perfil Perfil { get; private set; }
@@ -11,6 +14,8 @@ public class Usuario : Entity
     public string? SenhaHash { get; private set; }
     public string? PinHash { get; private set; }
     public bool Ativo { get; private set; } = true;
+    public int TentativasFalhas { get; private set; }
+    public DateTimeOffset? BloqueadoAte { get; private set; }
 
     private Usuario()
     {
@@ -66,6 +71,25 @@ public class Usuario : Entity
             throw new DomainException("O PIN é obrigatório.");
 
         PinHash = pinHash;
+    }
+
+    public bool EstaBloqueado(DateTimeOffset agora) => BloqueadoAte > agora;
+
+    public void RegistrarFalhaLogin(DateTimeOffset agora)
+    {
+        TentativasFalhas++;
+
+        if (TentativasFalhas < MaximoTentativas)
+            return;
+
+        TentativasFalhas = 0;
+        BloqueadoAte = agora.Add(TempoBloqueio);
+    }
+
+    public void RegistrarLogin()
+    {
+        TentativasFalhas = 0;
+        BloqueadoAte = null;
     }
 
     public void Desativar() => Ativo = false;

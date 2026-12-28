@@ -49,6 +49,9 @@ namespace Sirva.Modules.Acesso.Infrastructure.Migrations
                     b.Property<bool>("Ativo")
                         .HasColumnType("bit");
 
+                    b.Property<DateTimeOffset?>("BloqueadoAte")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<string>("Login")
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
@@ -70,6 +73,9 @@ namespace Sirva.Modules.Acesso.Infrastructure.Migrations
                     b.Property<string>("SenhaHash")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
+
+                    b.Property<int>("TentativasFalhas")
+                        .HasColumnType("int");
 
                     b.Property<Guid>("UnidadeId")
                         .HasColumnType("uniqueidentifier");
