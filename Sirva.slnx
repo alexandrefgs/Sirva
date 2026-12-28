@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sirva.Api/Sirva.Api.csproj" />
+    <Project Path="src/Sirva.Shared/Sirva.Shared.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/Sirva.Modules.Acesso/Sirva.Modules.Acesso.csproj" />
+    <Project Path="src/Modules/Sirva.Modules.Caixa/Sirva.Modules.Caixa.csproj" />
+    <Project Path="src/Modules/Sirva.Modules.Cardapio/Sirva.Modules.Cardapio.csproj" />
+    <Project Path="src/Modules/Sirva.Modules.Financeiro/Sirva.Modules.Financeiro.csproj" />
+    <Project Path="src/Modules/Sirva.Modules.Salao/Sirva.Modules.Salao.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sirva.IntegrationTests/Sirva.IntegrationTests.csproj" />
+    <Project Path="tests/Sirva.UnitTests/Sirva.UnitTests.csproj" />
+  </Folder>
+</Solution>
